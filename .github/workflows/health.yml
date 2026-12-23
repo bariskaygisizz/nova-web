@@ -38,7 +38,7 @@ jobs:
           test "$code" = "400" -o "$code" = "503"
       - name: Website pages
         run: |
-          for page in "" privacy.html terms.html contact.html config.js; do
+          for page in "" kira-artis/ mulakat/ privacy.html terms.html contact.html config.js; do
             code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "$WEB/$page")
             echo "$code  /$page"
             test "$code" = "200"
